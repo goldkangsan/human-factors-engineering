@@ -1,106 +1,136 @@
-<img src="figures/cover.png" width="100%" alt="KLIB2. 밤 9시 41분, 하나스퀘어 열람실. 친구가 앉은 86번 맞은편을 찾아보세요. 왼쪽은 기존 화면, 오른쪽은 개선한 화면입니다.">
-
-# 인간공학 · KLIB2 도서관 앱 사용성 연구
+# 인간공학 · KLIB2 좌석 배정 및 스터디룸 예약 UI 사용성 평가
 
 **2024년 3월–6월**　고려대학교 인간공학 팀 프로젝트<br>
 **금강산**　사용자 조사 · 예약 과정 분석 · Figma 프로토타입 디자인
 
-[화면 7쌍 비교하기](study/KLIB2.zip?raw=true) <sub>ZIP을 풀고 KLIB2.html 열기</sub>　 ·　 [팀 발표 장표 17장](study/README.md)　 ·　 [실험 결과](#빠른-예약은-얼마나-빨랐을까)
+**연구 목적**　고려대학교 도서관 앱 KLIB2에서 실제 공간을 반영한 좌석 배치도와 예약 입력 절차의 변경이 과제 수행시간, 오류 횟수, 만족도에 미치는 영향을 평가했다.
 
-## 친구가 창가 쪽에 앉아 있다고 했다
+**연구 방법**　고려대학교 재학생 30명이 기존안과 개선안에서 열람실 좌석 배정, 스터디룸 일반 예약, 빠른 예약을 각각 수행했다. 각 참가자의 두 조건 간 측정값을 짝지어 비교했다.
 
-저녁 9시 41분. 친구는 하나스퀘어 열람실 B구역 86번에 앉아 있다. 친구 자리에 시간이 얼마나 남았는지 확인하고, 마주 보는 자리를 세 시간 동안 배정받아야 한다. [실험에서 학생들에게 준 과제다.](study/slides/17.png)
+**주요 결과**　개선안에서 세 과제 모두 수행시간이 단축되고 만족도가 높아졌다(각 *p* < .001). 좌석 배정 중 오류 횟수도 감소했다(*p* < .001). 개선안 내 일반 예약과 빠른 예약의 수행시간 차이는 유의하지 않았다(*p* = .189).
 
-두 배치도에서 86번과 87번은 똑같이 위아래로 붙어 있다. 그런데 왼쪽 화면만 보고 열람실에 들어가면 어느 쪽으로 걸어가야 할까?
+[실험 결과](#실험-결과) · [기존안과 개선안](#기존안과-개선안) · [발표 장표 24장 및 검정 결과](study/README.md) · [화면 7쌍 비교 페이지 다운로드](study/KLIB2.zip?raw=true)
 
-<details>
-<summary>표지에 있는 두 배치도를 원본 크기로 보기</summary>
+## 연구 설계
+
+| 구분 | 내용 |
+| --- | --- |
+| 사전 조사 | 심층 인터뷰와 설문(응답자 31명)으로 주요 이용 기능과 사용상의 어려움 파악 |
+| 실험 설계 | 고려대학교 재학생 30명이 기존안과 개선안을 모두 사용. 로딩 속도 차이를 줄이기 위해 두 조건 모두 Figma로 구현 |
+| 측정 지표 | 수행시간 4개 구간, 과제별 만족도(7점 척도), 좌석 배정 과제의 오류 횟수 |
+| 통계 분석 | 수행시간은 대응표본 *t* 검정, 만족도와 오류 횟수는 Wilcoxon 부호순위 검정. 유의수준 .05 |
+
+### 실험 과제
+
+| 과제 | 수행 조건 | 시간 측정 |
+| --- | --- | --- |
+| [열람실 좌석 배정](study/slides/17.png) | 하나스퀘어 B86번 좌석의 잔여 시간 확인 후 맞은편 좌석을 3시간 배정 | 잔여 시간 확인과 좌석 배정을 분리해 측정 |
+| [스터디룸 일반 예약](study/slides/18.png) | 5월 13일 B101B, 04:30–07:30, 용도 ‘스터디’ | 예약 완료 후 홈 복귀까지 |
+| [스터디룸 빠른 예약](study/slides/18.png) | 5월 13일 B101C, 07:30–08:30, 용도 ‘스터디’ | 예약 완료 후 홈 복귀까지 |
+
+두 스터디룸 과제 모두 참가자 정보 입력을 생략했다.
+
+## 실험 결과
+
+### 기존안과 개선안의 수행시간 차이
+
+같은 참가자의 기존안 수행시간에서 개선안 수행시간을 뺀 뒤, 30명의 차이를 평균했다. **네 구간 모두 개선안의 평균 수행시간이 짧았다**(단측 대응표본 *t* 검정, 각 *p* < .001).
+
+![그림 1. 네 측정 구간의 기존안과 개선안 간 평균 차이 및 개선안 내 예약 경로 간 평균 차이. 점은 평균 차이, 가로선은 양측 95% 신뢰구간이다.](figures/time-comparison.png)
+
+<sub>그림 1. 팀 발표자료의 평균 차이와 t값으로 양측 95% 신뢰구간을 재구성했다. 발표자료에 시간 단위가 명시되지 않아 발표 수치를 그대로 표시했다. [계산 방법](study/README.md#신뢰구간-재구성) · [그래프 코드](plot_results.py)</sub>
+
+### 만족도 및 좌석 배정 오류
+
+| 지표 | 기존안 → 개선안 | 검정 통계량 | 원본 |
+| --- | --- | ---: | --- |
+| 열람실 좌석 배정 만족도 | 상승 | *V* = 0 | [24쪽](study/slides/24.png) |
+| 스터디룸 일반 예약 만족도 | 상승 | *V* = 0 | [27쪽](study/slides/27.png) |
+| 스터디룸 빠른 예약 만족도 | 상승 | *V* = 0 | [29쪽](study/slides/29.png) |
+| 좌석 배정 중 오류 횟수 | 감소 | *V* = 351 | [25쪽](study/slides/25.png) |
+
+네 지표의 변화는 모두 통계적으로 유의했다(단측 Wilcoxon 부호순위 검정, 각 *p* < .001).
+
+### 개선안 내 일반 예약과 빠른 예약 비교
+
+일반 예약에서 빠른 예약을 뺀 평균 수행시간 차이는 **−0.97**이었다. 양측 95% 신뢰구간은 [−2.44, 0.50]으로 0을 포함했다. 두 경로의 수행시간 차이는 통계적으로 유의하지 않았다([양측 대응표본 *t*(29) = −1.35, *p* = .189](study/slides/30.png)).
+
+## 기존안과 개선안
+
+![열람실 좌석 배치도 비교. 기존안은 좌석 번호를 격자 형태로 표시했고, 개선안은 실제 책상 방향과 공간 기준점을 표시했다.](figures/cover.png)
+
+### 열람실 좌석의 위치와 선택 상태 표시
+
+[설문 응답자 31명 중 13명(41.9%)](study/slides/39.png)이 가장 불편한 점으로 실제 좌석 위치 파악을 꼽았다. 개선안은 실제 책상 배치에 맞춰 좌석을 배열하고, 입구·기둥·창문을 기준점으로 표시했다.
+
+기존안에서는 B86번의 이용 종료 시각을 표시하는 팝업이 인접 좌석을 가렸다. 개선안에서는 종료 시각을 책상 영역 밖에 표시하고, 이용 시간을 설정하는 동안 선택한 좌석에 강조색을 유지했다.
 
 <p align="center">
-<img src="figures/prototype/seat-grid.png" width="37%" alt="배치도 기존 화면">　<img src="figures/prototype/seat-layout.png" width="37%" alt="배치도 개선 화면">
+<img src="figures/prototype/seat-lookup.png" width="31%" alt="기존안의 잔여 시간 안내창과 인접 좌석의 겹침">　<img src="figures/prototype/seat-left.png" width="31%" alt="개선안에서 좌석 배치도 아래에 표시한 종료 시각">　<img src="figures/prototype/seat-choice-new.png" width="31%" alt="이용 시간 설정 중 선택한 좌석의 강조 표시">
+</p>
+
+<details>
+<summary>좌석 배치도와 선택 상태의 기존안·개선안 원본</summary>
+
+**좌석 배치도**　[설계 근거 9쪽](study/slides/09.png)
+
+<p align="center">
+<img src="figures/prototype/seat-grid.png" width="37%" alt="기존 좌석 배치도">　<img src="figures/prototype/seat-layout.png" width="37%" alt="개선 좌석 배치도">
+</p>
+
+**이용 시간 설정 중 선택 상태**　[설계 근거 10쪽](study/slides/10.png)
+
+<p align="center">
+<img src="figures/prototype/seat-choice-old.png" width="37%" alt="기존 좌석 선택 화면">　<img src="figures/prototype/seat-choice-new.png" width="37%" alt="선택한 좌석을 강조한 개선 화면">
 </p>
 
 </details>
 
-![발표자료 9쪽. 기존 배치도와 실제 책상 배열에 입구, 창문, 기둥을 표시한 개선 배치도](study/slides/09.png)
+### 스터디룸 예약 날짜 및 시간 선택
 
-[설문에 답한 31명 중 13명](study/slides/39.png)이 가장 불편한 점으로 실제 좌석 위치를 꼽았다. 우리 팀은 실제 책상 방향대로 좌석을 배치하고 입구와 기둥, 창문을 그려 넣었다. 입구로 들어가 기둥을 지나 오른쪽 창가를 보면 **86번 바로 위가 87번**이다.
-
-### 86번을 누르면 바로 아래 자리가 가려졌다
+[기존 예약 절차](study/slides/08.png)는 날짜 선택부터 예약 완료까지 9단계였다. 개선안은 당일 날짜를 기본값으로 설정하고, 선택한 시작 시각을 시간표와 입력란에 함께 표시했다. 아래는 04:30을 선택한 두 화면이다.
 
 <p align="center">
-  <img src="figures/prototype/seat-lookup.png" width="30%" alt="기존 화면. 86번 아래의 좌석 위로 종료 시각 안내가 뜬다.">　<img src="figures/prototype/seat-layout.png" width="30%" alt="개선 배치도. 오른쪽 아래 책상에 86번과 87번이 마주 보고 있다.">　<img src="figures/prototype/seat-left.png" width="30%" alt="개선 화면에서 86번을 눌렀을 때 책상 아래에 00시 34분까지라고 표시된다.">
+<img src="figures/time-before.png" width="37%" alt="기존안의 시작 시각 입력란">　<img src="figures/time-after.png" width="37%" alt="개선안의 오전·오후 표시와 선택 시각 표식">
 </p>
-
-왼쪽은 기존 화면에서 86번을 누른 순간이다. 오른쪽 두 장은 배치도를 바꾼 뒤, 같은 자리를 누르기 전과 후다. **00:34까지**라는 안내를 책상 밖에 두니 맞은편 번호도 함께 읽힌다.
 
 <details>
-<summary><strong>세 시간을 설정하는 동안 내가 고른 자리는 어떻게 보일까?</strong></summary>
+<summary>날짜 기본값과 시작 시각 표시의 설계 근거</summary>
 
-발표 장표에 쓴 예시는 89번이다. 아래에서 이용 시간을 조절하는 동안에도 선택한 자리를 확인할 수 있게 주황색으로 표시했다.
-
-<p align="center">
-<img src="figures/prototype/seat-choice-old.png" width="37%" alt="기존 사용 시간 선택 화면">　<img src="figures/prototype/seat-choice-new.png" width="37%" alt="개선 화면. 89번에 선택 색상이 남아 있다.">
-</p>
-
-[발표자료 10쪽에서 보기](study/slides/10.png)
-
-</details>
-
-## 새벽 4시 반에 스터디룸을 빌리려면
-
-다음 과제는 5월 13일 새벽 4시 반부터 7시 반까지 B101B를 예약하는 일이었다. [예약 과정을 그려 보니](study/slides/08.png) 날짜를 고르는 순간부터 완료까지 아홉 단계였다. 그중 첫 화면과 시간을 고르는 화면을 다시 살펴봤다.
+![11쪽. 예약 날짜 기본값 변경](study/slides/11.png)
+![12쪽. 오전·오후 구분과 시작 시각 표시](study/slides/12.png)
 
 <p align="center">
-<img src="figures/prototype/date-new.png" width="30%" alt="앱을 연 날짜인 5월 13일이 입력된 개선 화면">　<img src="figures/time-before.png" width="30%" alt="기존 화면에서 시작 시각 04시 30분을 고른 상태">　<img src="figures/time-after.png" width="30%" alt="개선 화면에서 오전과 시작 지점, 선택 구간을 표시한 모습">
-</p>
-
-첫 화면에 오늘 날짜를 미리 넣었다. 가운데와 오른쪽은 모두 **04:30**을 선택한 상태다. 개선한 시간표에서는 오전 표시와 삼각형을 따라가면 내가 고른 시각이 어느 칸에서 시작하는지 보인다.
-
-<details>
-<summary>앱을 연 날의 날짜 선택 화면 비교하기</summary>
-
-<p align="center">
-<img src="figures/prototype/date-old.png" width="37%" alt="날짜 기존 화면">　<img src="figures/prototype/date-new.png" width="37%" alt="날짜 개선 화면">
+<img src="figures/prototype/date-old.png" width="37%" alt="기존 날짜 선택 화면">　<img src="figures/prototype/date-new.png" width="37%" alt="당일 날짜가 기본으로 입력된 개선안">
 </p>
 
 </details>
 
-[날짜 선택 장표](study/slides/11.png)　 ·　 [시간표 장표](study/slides/12.png)
+### 빠른 예약의 시설 목록
 
-### 두 번째 방은 왜 음악연습실이었을까?
+[설문 응답자 31명 중 23명(74.2%)](study/slides/40.png)이 빠른 예약 기능을 알지 못했다. 개선안에서는 시설 목록을 용도별로 정렬해 스터디룸을 연속해서 비교할 수 있도록 했다.
 
-빠른 예약으로 B101C를 찾다 보면 B101A 다음에 음악연습실이 나왔다. 같은 종류의 방을 한 번에 훑어볼 수 있도록 B101A부터 B101D까지 이어 붙였다.
-
-![14쪽. 빠른 예약에서 음악연습실과 스터디룸을 용도별로 다시 정렬한 화면](study/slides/14.png)
+![그림 2. 빠른 예약의 시설 목록 정렬 전후 비교](study/slides/14.png)
 
 <details>
-<summary><strong>빠른 예약 목록과 실험 시작 화면을 원본 크기로 보기</strong></summary>
+<summary>빠른 예약 목록과 홈 화면의 기존안·개선안 원본</summary>
 
 <p align="center">
-<img src="figures/prototype/quick-old.png" width="37%" alt="기존 목록에서 두 번째로 나오는 음악연습실">　<img src="figures/prototype/quick-new.png" width="37%" alt="개선 목록에서 스터디룸 네 개 뒤로 옮긴 음악연습실">
+<img src="figures/prototype/quick-old.png" width="37%" alt="기존안의 시설 목록">　<img src="figures/prototype/quick-new.png" width="37%" alt="개선안에서 용도별로 정렬한 시설 목록">
 </p>
 
 <p align="center">
-<img src="figures/prototype/home-old.png" width="37%" alt="기존 프로토타입 홈">　<img src="figures/prototype/home-new.png" width="37%" alt="개선 프로토타입 홈">
+<img src="figures/prototype/home-old.png" width="37%" alt="기존안의 홈 화면">　<img src="figures/prototype/home-new.png" width="37%" alt="개선안의 홈 화면">
 </p>
 
 </details>
 
-## 빠른 예약은 얼마나 빨랐을까?
+## 해석 및 한계
 
-[설문 응답자 31명 중 23명](study/slides/40.png)은 빠른 예약이 있다는 걸 몰랐다. 이 기능을 알려 주고 쓰게 하면 시간을 얼마나 아낄 수 있을지도 궁금했다.
+- **설계 요소별 효과**　배치도, 선택 표시, 기본값 등 여러 요소를 동시에 바꿨다. 개별 설계 요소가 수행시간 단축에 기여한 정도는 분리해 추정하기 어렵다.
+- **예약 경로 간 비교**　일반 예약과 빠른 예약은 대상 공간, 시작 시각, 이용 시간이 달랐다. 경로 자체의 효과를 추정하려면 예약 조건을 통일하고 수행 순서를 교차 배정해야 한다.
+- **실제 사용 환경**　재학생 30명이 Figma에서 지정 과제를 수행했다. 실제 서비스의 로딩 시간이나 장기간 사용 후의 변화는 별도 검증이 필요하다.
 
-고려대 재학생 30명이 기존안과 개선안에서 열람실 좌석 배정, 스터디룸 일반 예약, 빠른 예약을 모두 해 봤다. 앱이 불러오는 속도가 결과에 영향을 덜 주도록 두 버전 모두 Figma로 구현했다.
+[과제 및 검정 원문](study/README.md)　 ·　 [화면 7쌍 내려받기](study/KLIB2.zip?raw=true)　 ·　 [결과 그래프 재현](plot_results.py)
 
-![재학생 30명의 과제별 평균 수행 시간 차이와 양측 95% 신뢰구간. 마지막 비교만 0을 포함한다.](figures/time-comparison.png)
-
-위의 네 줄은 같은 과제를 두 화면에서 비교한 결과다. 개선안에서는 친구의 잔여 시간을 확인하는 일부터 스터디룸을 빌리는 일까지 모두 빨라졌다. [세 과제의 만족도도 높아졌다.](study/slides/35.png)
-
-**마지막 줄에서 비교 대상이 바뀐다.** 개선안 안에서 일반 예약과 빠른 예약을 비교했다. 일반 예약의 평균 수행 시간이 조금 더 짧았지만, 두 경로의 차이는 통계적으로 유의하지 않았다. [양측 검정 *p* = .189](study/slides/30.png)
-
-과제를 다시 읽어 보면 일반 예약은 **B101B에서 새벽 4시 반부터 3시간**, 빠른 예약은 **B101C에서 아침 7시 반부터 1시간**이었다. 방도 시간대도 달랐다. 다시 실험한다면 같은 방을 같은 시간에 잡도록 하고, 참가자의 절반은 빠른 예약부터 시작하게 하고 싶다.
-
-[실험 과제 원문](study/slides/18.png)　 ·　 [발표 장표와 분석 방법](study/README.md)　 ·　 [그래프 생성 코드](plot_results.py)
-
-<sub>그래프는 팀 발표자료의 평균 차이와 t값으로 양측 95% 신뢰구간을 다시 계산해 그렸다. 원본에 측정 시간의 단위가 없어 발표 수치를 그대로 사용했다.</sub>
+<sub>화면 비교 파일은 ZIP을 풀고 `KLIB2.html`을 브라우저에서 열면 된다.</sub>

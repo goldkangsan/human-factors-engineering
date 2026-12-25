@@ -11,7 +11,7 @@ import numpy as np
 # Time units follow the original R output. Pages 22, 23, 26, 28, 30.
 rows = [
     ("좌석 잔여 시간 확인", 1.442333, 4.9451),
-    ("좌석 예약", 5.710333, 7.8086),
+    ("좌석 배정", 5.710333, 7.8086),
     ("스터디룸 일반 예약", 7.070000, 13.696),
     ("스터디룸 빠른 예약", 7.041000, 9.0963),
     ("일반 예약 - 빠른 예약", -0.9676667, -1.3451),
@@ -29,9 +29,9 @@ def plot():
     plt.rcParams.update({"font.family": font, "axes.unicode_minus": False})
     ink, muted, teal, rust = "#182e43", "#485f74", "#00766d", "#a3481f"
     fig = plt.figure(figsize=(11.6, 6.4), facecolor="white")
-    fig.text(.035, .93, "예약에 걸린 시간은 어떻게 달라졌을까?", fontsize=21,
+    fig.text(.035, .93, "과제별 평균 수행시간 차이와 95% 신뢰구간", fontsize=21,
              weight="bold", color=ink)
-    fig.text(.035, .869, "재학생 30명  ·  점은 평균 시간 차이, 선은 양측 95% 신뢰구간", fontsize=12.8, color=muted)
+    fig.text(.035, .869, "재학생 30명  ·  점은 평균 차이, 가로선은 양측 95% 신뢰구간", fontsize=12.8, color=muted)
     ax = fig.add_axes([.305, .161, .503, .621])
     ax.set_xlim(-3, 10)
     ax.set_ylim(-.65, 6.48)
@@ -44,9 +44,9 @@ def plot():
     ax.axvline(0, color="#607987", lw=1.35)
     def txt(x, y, s, sz=13, color=ink, weight="regular"):
         fig.text(x, .161+.621*(y+.65)/7.13, s, fontsize=sz, color=color, va="center", weight=weight)
-    txt(.035,6.12,"기존 화면 - 개선 화면",13,teal,"bold")
+    txt(.035,6.12,"기존안 - 개선안",13,teal,"bold")
     txt(.83,6.12,"평균 차이   [95% CI]",11,muted)
-    txt(.035,1.1,"개선 화면 내 두 경로 비교",13,rust,"bold")
+    txt(.035,1.1,"개선안 내 경로 비교",13,rust,"bold")
     for i, ((name, mean, t), y) in enumerate(zip(rows, [5.1,4.16,3.22,2.28,0.08])):
         margin = critical * abs(mean/t)
         color = teal if i < 4 else rust
